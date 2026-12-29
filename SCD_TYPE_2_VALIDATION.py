@@ -66,7 +66,7 @@ source_data = pd.read_csv(
 sdf = pd.DataFrame(source_data)
 
 
-def scd_type_1_validation(sdf):
+def scd_type_one_validation(sdf):
 
     print("\n===== SCD TYPE 1 VALIDATION =====")
 
@@ -131,7 +131,7 @@ def scd_type_1_validation(sdf):
     print("\n===== VALIDATION COMPLETED =====")
 
 
-scd_type_1_validation(sdf)
+scd_type_one_validation(sdf)
 
 
 scd_type_2_validation(sdf)
