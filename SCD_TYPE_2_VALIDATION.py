@@ -57,5 +57,84 @@ def scd_type_2_validation(sdf):
 
 
 
+import pandas as pd
+
+source_data = pd.read_csv(
+    r"C:\Users\krishna\Downloads\DIM_CUSTOMERS_SCD1.csv"
+)
+
+sdf = pd.DataFrame(source_data)
+
+
+def scd_type_1_validation(sdf):
+
+    print("\n===== SCD TYPE 1 VALIDATION =====")
+
+    # 1. Surrogate key validation
+    print("\n1. SURROGATE KEY VALIDATION")
+
+    duplicate = sdf.groupby("CUSTOMER_KEY").size()
+
+    duplicate = duplicate[duplicate > 1]
+
+    if len(duplicate) == 0:
+        print("No duplicate surrogate key: Validation PASS")
+
+    else:
+        print("Surrogate key validation: FAIL")
+        print(duplicate)
+
+    # 2. Customer ID validation
+    print("\n2. CUSTOMER ID VALIDATION")
+
+    duplicate_customer = sdf.groupby("CUSTOMER_ID").size()
+
+    duplicate_customer = duplicate_customer[
+        duplicate_customer > 1
+    ]
+
+    if len(duplicate_customer) == 0:
+        print("One record per customer: Validation PASS")
+
+    else:
+        print("Customer ID validation: FAIL")
+        print(duplicate_customer)
+
+    # 3. NULL validation
+    print("\n3. NULL VALIDATION")
+
+    null_validation = sdf[
+        sdf[["CUSTOMER_KEY", "CUSTOMER_ID"]].isnull().any(axis=1)
+    ]
+
+    if len(null_validation) == 0:
+        print("No NULL values in mandatory columns: PASS")
+
+    else:
+        print("NULL validation: FAIL")
+        print(null_validation.to_string(index=False))
+
+    # 4. Duplicate record validation
+    print("\n4. DUPLICATE RECORD VALIDATION")
+
+    duplicate_records = sdf[
+        sdf.duplicated(keep=False)
+    ]
+
+    if len(duplicate_records) == 0:
+        print("No duplicate records: Validation PASS")
+
+    else:
+        print("Duplicate record validation: FAIL")
+        print(duplicate_records.to_string(index=False))
+
+    print("\n===== VALIDATION COMPLETED =====")
+
+
+scd_type_1_validation(sdf)
+
+
 scd_type_2_validation(sdf)
+
+
 
